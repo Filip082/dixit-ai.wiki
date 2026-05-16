@@ -16,58 +16,6 @@ Obecnie API nie wymaga autoryzacji. Klucz `GEMINI_API_KEY` musi być ustawiony w
 
 ## Endpointy
 
-### 1. Generuj Wskazówkę (Język Domyślny - Polski)
-
-Wygeneruj wskazówkę dla obrazu w języku polskim.
-
-**Endpoint:** `POST /generate-prompt/`
-
-**Treść Żądania:**
-```json
-{
-  "image_id": "uuid (opcjonalnie)",
-  "image_b64": "base64_string (opcjonalnie)"
-}
-```
-
-**Parametry:**
-- `image_id` (UUID, opcjonalnie): Identyfikator obrazu karty w bazie danych
-- `image_b64` (string, opcjonalnie): Dane obrazu zakodowane w base64
-- **Dokładnie jeden** z `image_id` lub `image_b64` musi być podany
-
-**Odpowiedź:**
-```json
-{
-  "clue": "string"
-}
-```
-
-**Kody Statusu:**
-- `200 OK`: Sukces
-- `400 Bad Request`: Niepoprawne wejście (brakujące lub oba parametry podane, niepoprawny base64)
-- `404 Not Found`: Identyfikator karty nie znaleziony w bazie danych
-- `500 Internal Server Error`: Błąd API Gemini
-- `502 Bad Gateway`: Pobieranie obrazu nie powiodło się
-
-**Przykłady:**
-
-Po identyfikatorze bazy danych:
-```bash
-curl -X POST "http://localhost:8000/generate-prompt/" \
-  -H "Content-Type: application/json" \
-  -d '{"image_id":"9f5d7e2d-8c28-4f6f-8a8d-1bbd6f8d4e0c"}'
-```
-
-Po obrazie w base64:
-```bash
-base64 -w0 card.png | jq -R -s '{image_b64: .}' | \
-  curl -X POST "http://localhost:8000/generate-prompt/" \
-  -H "Content-Type: application/json" \
-  --data-binary @-
-```
-
----
-
 ### 1. Generuj Wskazówkę
 
 Wygeneruj wskazówkę dla obrazu w określonym języku.
@@ -135,7 +83,6 @@ base64 -w0 card.png | jq -R -s '{image_b64: .}' | \
   -H "Content-Type: application/json" \
   --data-binary @-
 ```
-
 ---
 
 ### 2. Wybierz Kartę
