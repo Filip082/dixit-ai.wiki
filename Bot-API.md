@@ -158,6 +158,50 @@ jq -n --arg clue "księżycowe wspomnienia twojego imienia" \
 
 ---
 
+### 3. Profil wskazówki
+
+Oceń wskazówkę gracza w kategoriach nastawienie, ***abstrakcja (nie zaimplementowano)***
+
+**Endpoint:** `POST /profile-clue`
+
+**Treść Żądania:**
+```json
+{
+  "clue": "string (wymagany)"
+}
+```
+
+**Parametry:**
+- `clue` (string, wymagany): Wskazówka do oceny (minimum 1 znak)
+
+**Odpowiedź:**
+```json
+{
+  "attitude": {
+    "optymizm": "float",
+    "pesymizm": "float",
+    "neutralne": "float",
+    "best": "optymizm|pesymizm|neutralne"
+  }
+}
+```
+
+**Pola Odpowiedzi:**
+- `attitude` (object): obiekt zawierający kategorie brane pod uwagę przy ocenie wskazówki, kategorie sumują się do 1. Dodatkowo pole `best` z nazwą kategorii najbardziej dopasowanej do wskazówki.
+
+**Kody Statusu:**
+- `200 OK`: Sukces
+- `400 Bad Request`: Niepoprawne wejście (brakująca wskazówka)
+
+**Przykłady:**
+
+Ocena wskazówki
+```bash
+curl -H "Content-Type: application/json" -X POST -d '{"clue": "miły słoń"}' http://localhost:8000/profile-clue
+```
+
+---
+
 ## Odpowiedzi Błędów
 
 Wszystkie błędy zwracają obiekt JSON z polem `detail`:
